@@ -12,7 +12,11 @@ dotenv.config({ path: path.join(__dirname, ".env.local") });
 
 const app = express();
 
-let allowedOrigins = ["https://www.google.com"];
+let allowedOrigins = [
+  "https://www.google.com",
+  "http://localhost:3000",
+  ...(process.env.CORS_WHITELIST ? process.env.CORS_WHITELIST.split(",") : []),
+];
 
 if (process.env.NODE_ENV?.trim() !== "production") {
   app.use(morgan("short"));
@@ -26,15 +30,24 @@ app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ limit: "10kb", extended: true }));
 app.use(
   cors({
-    origin: (origin, cb) => {
-      if (!origin || allowedOrigins.indexOf(origin) !== -1) {
-        return cb(null, true);
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      } else {
+        return callback(new Error(`CORS policy: ${origin} not allowed`));
       }
-
-      cb(new Error("Origin not allowed by CORS!"));
     },
     optionsSuccessStatus: true,
     credentials: true,
+    methods: ["GET", "HEAD", "PUT", "PATCH", "POST", "DELETE"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "X-Api-Key",
+      "X-Requested-With",
+    ],
+    maxAge: 86400,
   }),
 );
 
