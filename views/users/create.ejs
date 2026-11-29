@@ -1,0 +1,28 @@
+<h2>Create User</h2>
+
+<form action="/users" method="POST">
+  <div>
+    <label>Name:</label>
+    <input type="text" name="name" required />
+  </div>
+
+  <br />
+
+  <div>
+    <label>Email:</label>
+    <input type="email" name="email" required />
+  </div>
+
+  <br />
+
+  <div>
+    <label>Password:</label>
+    <input type="password" name="password" required minlength="8" />
+  </div>
+
+  <br />
+
+  <button type="submit">Create User</button>
+</form>
+
+<a href="/users">Back</a>

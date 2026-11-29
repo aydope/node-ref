@@ -1,0 +1,63 @@
+
+<h2>Edit User</h2>
+
+<form action="/users/<%= user._id %>?_method=PATCH" method="POST">
+
+    <div>
+        <label>Name:</label>
+        <input
+            type="text"
+            name="name"
+            value="<%= user.name %>"
+            required
+        >
+    </div>
+
+    <br>
+
+    <div>
+        <label>Email:</label>
+        <input
+            type="email"
+            name="email"
+            value="<%= user.email %>"
+            required
+        >
+    </div>
+
+    <br>
+
+    <div>
+        <label>Role:</label>
+        <select name="role">
+            <option value="user" <%= user.role === "user" ? "selected" : "" %>>
+                User
+            </option>
+
+            <option value="admin" <%= user.role === "admin" ? "selected" : "" %>>
+                Admin
+            </option>
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label>
+            <input
+                type="checkbox"
+                name="isActive"
+                value="true"
+                <%= user.isActive ? "checked" : "" %>
+            >
+            Active
+        </label>
+    </div>
+
+    <br>
+
+    <button type="submit">Update User</button>
+
+</form>
+
+<a href="/users">Back to Users</a>
