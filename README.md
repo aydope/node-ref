@@ -1,3 +1,5 @@
-# GitHub@aydope/node-ref
+# GitHub @aydope/node-ref
 
-node-ref is a basic structure for a express.js project
+A clean and minimal Express.js project structure designed as a starting point for building scalable Node.js applications.
+
+Includes organized configurations, reusable middlewares, routing, environment management, and a modular application setup.
