@@ -18,6 +18,9 @@ export const Configs = {
   CORS_WHITELIST: process.env.CORS_WHITELIST
     ? process.env.CORS_WHITELIST.split(",").map((origin) => origin.trim())
     : [],
+
+  MONGO_REQUIRED: process.env.MONGO_REQUIRED === "true",
+  MONGO_URI: process.env.MONGO_URI || "mongodb://localhost:27017",
 };
 
 export const isProduction = Configs.NODE_ENV === "production";

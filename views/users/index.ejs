@@ -1,0 +1,42 @@
+<h2>Users</h2>
+
+<a href="/users/create">Create New User</a>
+
+<% if (users.length === 0) { %>
+
+    <p>No users found.</p>
+
+<% } else { %>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% users.forEach(user => { %>
+                <tr>
+                    <td><%= user.name %></td>
+                    <td><%= user.email %></td>
+                    <td><%= user.role %></td>
+
+                    <td>
+                        <a href="/users/<%= user._id %>">View</a>
+                        <a href="/users/<%= user._id %>/edit">Edit</a>
+
+                        <form action="/users/<%= user._id %>?_method=DELETE"
+                              method="POST">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+<% } %>
