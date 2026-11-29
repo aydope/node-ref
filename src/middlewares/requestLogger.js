@@ -1,6 +1,8 @@
 import morgan from "morgan";
-import { isProduction } from "../config/env.js";
+import { Configs, isProduction } from "../config/env.js";
 
 export const requestLogger = !isProduction
   ? morgan("short")
-  : (req, res, next) => next();
+  : Configs?.USE_MORGAN_IN_PROD
+    ? morgan("combined")
+    : (req, res, next) => next();
